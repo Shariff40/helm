@@ -1,5 +1,5 @@
 apiVersion: v2
 name: nginx
-versio: 0.1.0
+versio: 0.2.0
 descrption: nginx helm chart
 appVersion: 1.30
