@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  labels:
+    app: nginx
+    purpose: helm-demo
+spec:
+  replicas: {{ .Values.deplaoyment.replicas }}
+  selector:
+    matchLabels:
+      app: nginx
+      purpose: helm-demo 
+  template:
+    metadata:
+      labels:
+        app: nginx
+        purpose: helm-demo
+    spec:
+      containers:
+      - name: nginx
+        image: "{{ .Values.deplaoyment.imagesURL }}:{{ .Values.deplaoyment.imageVersion }}""
+        ports:
+        - containerPort: 80
